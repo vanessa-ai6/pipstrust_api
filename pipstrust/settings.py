@@ -248,7 +248,6 @@ SPECTACULAR_SETTINGS = {
 }
 
 # ─── Frontend ────────────────────────────────────────────────────────────────
-FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
 
 # ─── Logging (email failures reach the server console as well as the EmailLog table) ──
 LOGGING = {
