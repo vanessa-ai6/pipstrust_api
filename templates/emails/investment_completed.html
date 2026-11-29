@@ -1,17 +1,22 @@
 {% extends "emails/base.html" %}
 {% block content %}
-  <div class="wrapper">
-    <div class="header">
-      <h1>PIPSTRUST</h1>
-      <p>Secure Investment Platform</p>
-    </div>
-    <div class="body">
-      {% block content %}<h1>Investment Completed</h1><p>Hello {{ user_name }},</p><p>Your <strong>{{ plan_name }}</strong> investment of <strong>${{ amount }}</strong> has completed.</p><p><strong>${{ expected_return }}</strong> has been credited to your wallet, including your investment return.</p><p>Thank you for investing with PipsTrust.</p>{% endblock %}
-    </div>
-    <div class="footer">
-      <p>© 2025 PipsTrust. All rights reserved.</p>
-      <p><a href="{{ frontend_url }}">pipstrust.com</a> &nbsp;|&nbsp; <a href="mailto:support@pipstrust.com">support@pipstrust.com</a></p>
-      <p style="margin-top:8px; color:#ccc;">You are receiving this email because of activity on your PipsTrust account.</p>
-    </div>
+  <p>Hello <strong>{{ user_name }}</strong>,</p>
+  <p>Your <strong>{{ plan_name }}</strong> investment of <strong>${{ amount }}</strong> has been completed successfully.</p>
+
+  <div class="status-box success">
+    <div class="status-icon">✓</div>
+    <div class="status-text">Investment Completed</div>
   </div>
+
+  <table class="detail-table">
+    <tr><td>Investment Plan</td><td>{{ plan_name }}</td></tr>
+    <tr><td>Amount Invested</td><td>${{ amount }}</td></tr>
+    <tr><td>Total Return Credited</td><td>${{ expected_return }}</td></tr>
+    <tr><td>Status</td><td>Completed</td></tr>
+  </table>
+
+  <p><strong>${{ expected_return }}</strong> has been credited to your wallet, including your investment return.</p>
+  <p>Thank you for investing with PipsTrust.</p>
+
+  <a href="{{ frontend_url }}/dashboard" class="btn">View Dashboard</a>
 {% endblock %}

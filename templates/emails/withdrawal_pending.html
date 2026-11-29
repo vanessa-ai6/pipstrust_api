@@ -1,17 +1,18 @@
 {% extends "emails/base.html" %}
 {% block content %}
-  <div class="wrapper">
-    <div class="header">
-      <h1>PIPSTRUST</h1>
-      <p>Secure Investment Platform</p>
-    </div>
-    <div class="body">
-      <h1>Withdrawal Request Received</h1><p>Hello {{ user_name }},</p><p>Your withdrawal request of <strong>${{ amount }}</strong> via <strong>{{ method }}</strong> has been received and is pending confirmation/processing.</p><p>We will notify you when the status changes.</p>
-    </div>
-    <div class="footer">
-      <p>© 2025 PipsTrust. All rights reserved.</p>
-      <p><a href="{{ frontend_url }}">pipstrust.com</a> &nbsp;|&nbsp; <a href="mailto:support@pipstrust.com">support@pipstrust.com</a></p>
-      <p style="margin-top:8px; color:#ccc;">You are receiving this email because of activity on your PipsTrust account.</p>
-    </div>
+  <p>Hello <strong>{{ user_name }}</strong>,</p>
+  <p>Your withdrawal request has been <strong>received successfully</strong>. Here are your withdrawal details:</p>
+
+  <div class="status-box pending">
+    <div class="status-text">Withdrawal Pending</div>
   </div>
+
+  <table class="detail-table">
+    <tr><td>Withdrawal Amount</td><td>${{ amount }}</td></tr>
+    <tr><td>Payment Method</td><td>{{ method }}</td></tr>
+    <tr><td>Status</td><td>Pending</td></tr>
+  </table>
+
+  <p>Your withdrawal request is awaiting confirmation and processing. We will notify you when its status changes.</p>
+  <a href="{{ frontend_url }}/dashboard" class="btn">View Dashboard</a>
 {% endblock %}

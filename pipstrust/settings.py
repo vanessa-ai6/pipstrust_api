@@ -150,6 +150,15 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in config(
+        'CSRF_TRUSTED_ORIGINS',
+        default='http://localhost:3000'
+    ).split(',')
+    if origin.strip()
+]
+
 CORS_ALLOW_CREDENTIALS = True
 
 # ─── REST Framework ───────────────────────────────────────────────────────────
@@ -182,7 +191,7 @@ REST_FRAMEWORK = {
 # ─── JWT ─────────────────────────────────────────────────────────────────────
 SIMPLE_JWT = {
    'ACCESS_TOKEN_LIFETIME': timedelta(
-      minutes=config('JWT_ACCESS_TOKEN_LIFETIME_DAYS', default=60, cast=int)
+      minutes=config('JWT_ACCESS_TOKEN_LIFETIME_MINUTES', default=60, cast=int)
    ),
    'REFRESH_TOKEN_LIFETIME': timedelta(
       days=config('JWT_REFRESH_TOKEN_LIFETIME_DAYS', default=7, cast=int)
